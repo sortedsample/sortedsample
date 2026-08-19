@@ -23,31 +23,36 @@ function dismissLoader() {
 }
 
 if (pageLoader) {
-  // Simulated progress while assets load (visual feedback before window.load).
+  // Simulated progress while the loader is visible.
   let progress = 8;
   setRingProgress(progress);
   const tick = setInterval(() => {
-    // Ease toward 90% while waiting for the real load event.
     progress += (90 - progress) * 0.08;
     setRingProgress(progress);
     if (progress > 89) clearInterval(tick);
   }, 120);
 
   const start = performance.now();
+  let finished = false;
   const finish = () => {
+    if (finished) return;
+    finished = true;
     clearInterval(tick);
     const elapsed = performance.now() - start;
     const wait = Math.max(0, MIN_HOLD_MS - elapsed);
     setTimeout(dismissLoader, wait);
   };
 
-  if (document.readyState === 'complete') {
-    finish();
+  // Dismiss as soon as the DOM is ready. Don't wait for the full 'load'
+  // event — on media-heavy pages (videos/audio) it can stall for many
+  // seconds, which makes the loading screen feel stuck.
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', finish, { once: true });
   } else {
-    window.addEventListener('load', finish, { once: true });
-    // Safety net: never let the loader hang indefinitely.
-    setTimeout(finish, 8000);
+    finish();
   }
+  // Safety net: never let the loader hang indefinitely.
+  setTimeout(finish, 3000);
 }
 
 if (toggle && navLinks) {

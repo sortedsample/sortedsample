@@ -7,6 +7,10 @@
   --accent: #b388ff;
   --accent-strong: #8b5cf6;
   --border: rgba(255, 255, 255, 0.15);
+  /* Orbiting chips — size and orbit radius. Scaled down on smaller
+     screens (see media queries) so the chips always stay inside the orb. */
+  --chip-size: 70px;
+  --orbit-r: 150px;
 }
 
 * {
@@ -27,6 +31,7 @@ body {
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 .background-glow {
@@ -34,6 +39,9 @@ html {
   inset: 0;
   pointer-events: none;
   z-index: 0;
+  /* Clip the decorative blobs inside the viewport so they can't create
+     horizontal scrolling on small screens. */
+  overflow: hidden;
 }
 
 /* ΓöÇΓöÇ Aurora blobs ΓöÇΓöÇ */
@@ -185,10 +193,10 @@ html {
 .orb-chip {
   position: absolute;
   /* Center the chip within the orb before animation */
-  top: calc(50% - 35px);
-  left: calc(50% - 35px);
-  width: 70px;
-  height: 70px;
+  top: calc(50% - var(--chip-size) / 2);
+  left: calc(50% - var(--chip-size) / 2);
+  width: var(--chip-size);
+  height: var(--chip-size);
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -209,14 +217,13 @@ html {
 .chip-2 { animation-delay: -4s; }
 .chip-3 { animation-delay: -8s; }
 
-/* Orbit animation ΓÇô rotate each chip around the centre of the orb.
-   The translateX distance determines how far from the centre the chips sit.
-   150px places them near the outer edge of the large orb while the
-   animationΓÇædelay on each chip (0s, -4s, -8s) keeps them spaced
-   roughly 120┬░ apart. */
+/* Orbit animation — rotate each chip around the centre of the orb.
+   The translateX distance (--orbit-r) determines how far from the centre
+   the chips sit. It scales down on smaller screens (see :root and the
+   media queries) so the chips always stay inside the orb. */
 @keyframes orbit {
-  from { transform: rotate(0deg) translateX(150px) rotate(0deg); }
-  to   { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+  from { transform: rotate(0deg) translateX(var(--orbit-r)) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(var(--orbit-r)) rotate(-360deg); }
 }
 
 /* Pulsating glow + breathing scale for the orb core */
@@ -787,6 +794,98 @@ body {
   width: 100%;
 }
 
+/* ── Aetheric card — custom crimson/pinkish-red gradient ── */
+.audio-card--aetheric {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #ff1e4d 0%,
+    #ff3d6e 18%,
+    #ff5c8a 36%,
+    #ff8fa3 52%,
+    #ff2d55 68%,
+    #e0115f 84%,
+    #ff1e4d 100%
+  );
+  background-size: 300% 300%;
+  border: 1px solid rgba(255, 92, 138, 0.55);
+  box-shadow:
+    0 0 24px rgba(255, 30, 77, 0.35),
+    0 0 60px rgba(255, 92, 138, 0.18),
+    inset 0 0 40px rgba(255, 255, 255, 0.12);
+  animation: aetheric-shift 8s ease-in-out infinite;
+}
+
+.audio-card--aetheric::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 20% 20%,
+    rgba(255, 255, 255, 0.35),
+    transparent 45%
+  );
+  pointer-events: none;
+}
+
+.audio-card--aetheric img {
+  position: relative;
+  z-index: 1;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 30px rgba(120, 0, 30, 0.45);
+}
+
+.audio-card--aetheric figcaption {
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    #ffd3de 0%,
+    #ffb3c6 20%,
+    #ff8fa8 40%,
+    #ff6b8a 60%,
+    #ff8fa8 80%,
+    #ffd3de 100%
+  ) !important;
+  background-size: 200% 100% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #fff !important;
+  animation: aetheric-text-shift 6s ease-in-out infinite !important;
+  filter: drop-shadow(0 1px 6px rgba(120, 0, 30, 0.55));
+}
+
+@keyframes aetheric-text-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.audio-card--aetheric audio {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes aetheric-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 .audio-extra {
   grid-column: span 1;
 }
@@ -901,6 +1000,11 @@ body {
     padding-left: 1rem;
     padding-right: 1rem;
   }
+
+  /* Stack the hero copy and panel on tablets so nothing gets squeezed */
+  .hero-main {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 760px) {
@@ -908,12 +1012,16 @@ body {
     display: inline-block;
   }
 
+  .navbar {
+    padding: 0.85rem 1.1rem;
+  }
+
   .nav-links {
     display: none;
     flex-direction: column;
     position: absolute;
-    top: 4rem;
-    right: 1.5rem;
+    top: 3.6rem;
+    right: 1rem;
     background: var(--panel);
     padding: 1rem;
     border-radius: 0.75rem;
@@ -934,6 +1042,65 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 
+  /* Tighten page gutters on small screens */
+  .section {
+    padding: 3rem 1.25rem;
+  }
+
+  .hero {
+    padding: 1rem 1.1rem 0;
+  }
+
+  .hero-main {
+    gap: 1.5rem;
+  }
+
+  /* Keep the big title from overflowing the viewport */
+  .orb-title {
+    font-size: clamp(1.7rem, 8.5vw, 3rem);
+    letter-spacing: 0.06em;
+    padding: 0 0.5rem;
+  }
+
+  /* Scale the orbiting chips to match the smaller orb via CSS variables */
+  :root {
+    --orbit-r: 104px;
+    --chip-size: 52px;
+  }
+
+  .orb-chip {
+    font-size: 0.62rem;
+  }
+
+  /* Full-width buttons for easier tapping on mobile */
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* Stack the social boxes instead of squeezing them side-by-side */
+  .socials {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .social-link {
+    font-size: 1.05rem;
+  }
+
+  /* Pricing cards go full-width so they never clip off-screen */
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-category {
+    padding: 1.25rem;
+  }
+
   .marquee-strip {
     margin-top: 1.5rem;
   }
@@ -944,6 +1111,22 @@ body {
 
   .scroll-indicator {
     margin-top: 1.25rem;
+  }
+}
+
+/* Extra care for very narrow phones */
+@media (max-width: 480px) {
+  :root {
+    --orbit-r: 86px;
+  }
+
+  .top-orb {
+    width: 82vw;
+    margin-top: 1.5rem;
+  }
+
+  .section-title h2 {
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
   }
 }
 
