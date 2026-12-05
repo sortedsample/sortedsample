@@ -3,376 +3,287 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Samplicity | Creative Portfolio</title>
+    <title>Samplicity | Roblox VFX Artist</title>
     <meta
       name="description"
-      content="SAMPLICITY"
+      content="Samplicity creates expressive visual effects for Roblox games."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
-    <!-- Font Awesome for social media icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
   </head>
   <body>
-    <div class="page-loader" id="pageLoader">
-      <div class="loader-stage">
-        <div class="loader-shell">
-          <svg class="loader-ring" viewBox="0 0 100 100" aria-hidden="true">
-            <circle class="loader-ring-track" cx="50" cy="50" r="46" />
-            <circle class="loader-ring-fill" cx="50" cy="50" r="46" id="loaderRing" />
-          </svg>
-          <span class="loader-logo">S</span>
-        </div>
-        <span class="loader-word">SAMPLICITY</span>
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+      <div class="loader-mark">
+        <span>S</span>
       </div>
-    </div>
-    <div class="background-glow">
-      <div class="aurora-blob blob-1"></div>
-      <div class="aurora-blob blob-2"></div>
-      <div class="aurora-blob blob-3"></div>
-      <!-- Additional subtle aurora blobs to fill empty space -->
-      <div class="aurora-blob blob-4"></div>
-      <div class="aurora-blob blob-5"></div>
-      <div class="bg-noise"></div>
+      <p>SAMPLICITY</p>
     </div>
 
-    <div class="navbar-wrapper">
-      <nav class="navbar">
-        <a class="logo" href="#">SAMPLICITY</a>
-        <button class="menu-toggle" aria-label="Toggle menu">☰</button>
-        <div class="nav-links">
-          <a href="#work">Work</a>
-          <a href="#services">Services</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
+    <div class="ambient" aria-hidden="true">
+      <div class="ambient-grid"></div>
+      <div class="ambient-orb ambient-orb--one"></div>
+      <div class="ambient-orb ambient-orb--two"></div>
     </div>
 
-    <div class="top-orb" aria-label="Samplicity orb">
-      <div class="orb-halo"></div>
-      <div class="orb-core">
-        <span class="orb-title gradient-text" aria-label="Site title">S</span>
-      </div>
-      <div class="orb-chip chip-1">VFX</div>
-      <div class="orb-chip chip-2">Music</div>
-      <div class="orb-chip chip-3">Roblox</div>
-    </div>
-
-    <!-- Large title displayed directly beneath the orb -->
-    <div class="orb-title gradient-text" aria-label="Site title">SAMPLICITY</div>
-
-    <header class="hero">
-      <div class="hero-main">
-        <div class="hero-copy">
-          <p class="eyebrow">Roblox Developer</p>
-          <h1>Quality design and creative development</h1>
-          <p>
-            I am a VFX artist and Digital Music Designer contributing to many games on the Roblox platform.
-            I have been on the platform since 2021, have started learning VFX back in early 2023, and Music in 2024. 
-          </p>
-          <div class="hero-actions">
-            <a class="btn primary" href="#work">View selected work</a>
-            <a class="btn secondary" href="#contact">Reach Out</a>
-          </div>
-        </div>
-
-        <aside class="hero-panel">
-          <p class="panel-label">Selected focus</p>
-          <ul>
-            <li>VFX</li>
-            <li>Digital Music</li>
-            <li>Pricing</li>
-          </ul>
-          <div class="hero-stats">
-            <div class="stat-row">
-              <span class="stat-value">3+</span>
-              <span class="stat-label">Years Experience</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-value">2021</span>
-              <span class="stat-label">On Roblox</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-value">2023</span>
-              <span class="stat-label">VFX Since</span>
-            </div>
-            <div class="stat-row">
-              <span class="stat-value">2024</span>
-              <span class="stat-label">Music Since</span>
-            </div>
-          </div>
-          <div class="tag-chips">
-            <span class="chip">VFX</span>
-            <span class="chip">Music Design</span>
-            <span class="chip">FL Studio</span>
-          </div>
-        </aside>
-      </div>
-
-      <div class="marquee-strip" aria-hidden="true">
-        <div class="marquee-track">
-          <!-- Original sequence -->
-          <span>VFX</span><span class="marquee-dot">·</span>
-          <span>Digital Music</span><span class="marquee-dot">·</span>
-          <span>FL Studio</span><span class="marquee-dot">·</span>
-          <span>Roblox</span><span class="marquee-dot">·</span>
-          <span>Cinematics</span><span class="marquee-dot">·</span>
-          <span>VFX</span><span class="marquee-dot">·</span>
-          <span>Digital Music</span><span class="marquee-dot">·</span>
-          <span>FL Studio</span><span class="marquee-dot">·</span>
-          <span>Roblox</span><span class="marquee-dot">·</span>
-          <span>Cinematics</span><span class="marquee-dot">·</span>
-          <span>VFX</span><span class="marquee-dot">·</span>
-          <span>Digital Music</span><span class="marquee-dot">·</span>
-          <span>FL Studio</span><span class="marquee-dot">·</span>
-          <span>Roblox</span><span class="marquee-dot">·</span>
-          <span>Cinematics</span><span class="marquee-dot">·</span>
-          <span>VFX</span><span class="marquee-dot">·</span>
-          <span>Digital Music</span><span class="marquee-dot">·</span>
-          <span>FL Studio</span><span class="marquee-dot">·</span>
-          <span>Roblox</span><span class="marquee-dot">·</span>
-          <span>Cinematics</span><span class="marquee-dot">·</span>
-        </div>
-      </div>
-
-      <a class="scroll-indicator" href="#work" aria-label="Scroll to work">
-        <span class="scroll-text">Scroll</span>
-        <svg class="scroll-chevron" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="6 9 12 15 18 9"></polyline>
-        </svg>
+    <nav class="navbar" aria-label="Main navigation">
+      <a class="brand" href="#" aria-label="Samplicity home">
+        <span class="brand-mark">S</span>
+        <span>SAMPLICITY</span>
       </a>
-    </header>
+      <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#games">Games</a>
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a class="nav-contact" href="#contact">Contact</a>
+      </div>
+    </nav>
 
     <main>
-      <section id="work" class="section">
-        <div class="section-title">
-          <p class="eyebrow">Featured work</p>
-          <h2>RECENT ARCHIVES</h2>
-        </div>
-
-        <div class="work-grid">
-          <article class="work-category">
-            <div class="work-heading">
-              <span class="card-number">01</span>
-              <h3>VFX</h3>
-            </div>
-            <p>A showcase of my recent varied VFX work.</p>
-            <div class="media-grid">
-              <figure class="media-card">
-                <img src="media/sworidng.png" alt="VFX still" />
-              </figure>
-              <figure class="media-card">
-                <video controls muted loop preload="metadata" playsinline>
-                  <source src="media/2026-07-14-21-56-24.webm" type="video/webm" />
-                  <source src="media/2026-07-14-21-56-24.mp4" type="video/mp4" />
-                  Your browser does not support video.
-                </video>
-              </figure>
-              <figure class="media-card">
-                <video controls muted loop preload="metadata" playsinline>
-                  <source src="media/2026-07-20-23-00-13.webm" type="video/webm" />
-                  <source src="media/2026-07-20-23-00-13.mp4" type="video/mp4" />
-                </video>
-              </figure>
-              <figure class="media-card">
-                <video controls muted loop preload="metadata" playsinline>
-                  <source src="media/2026-04-07-22-17-25.webm" type="video/webm" />
-                  <source src="media/2026-04-07-22-17-25.mp4" type="video/mp4" />
-                </video>
-              </figure>
-              <figure class="media-card">
-                <video controls muted loop preload="metadata" playsinline>
-                  <source src="media/2026-07-22-21-21-47.webm" type="video/webm" />
-                  <source src="media/2026-07-22-21-21-47.mp4" type="video/mp4" />
-                </video>
-              </figure>
-            </div>
-          </article>
-
-          <article class="work-category">
-            <div class="work-heading">
-              <span class="card-number">02</span>
-              <h3>Music</h3>
-            </div>
-            <p>Recent Music Projects I've made (P.S: These are all my own compositions! Some of these are not certainly published yet)</p>
-            <div class="audio-list">
-              <figure class="audio-card audio-card--aetheric">
-                <img src="media/AethericCover.png" alt="Aetheric cover art" />
-                <figcaption>Aetheric (MOST RECENT)</figcaption>
-                <audio controls aria-label="Aetheric" src="media/Aetheric.mp3"></audio>
-              </figure>
-              <figure class="audio-card">
-                <figcaption>Funkiness</figcaption>
-                <audio controls aria-label="Funkiness" src="media/Funkiness.mp3"></audio>
-              </figure>
-              <figure class="audio-card">
-                <figcaption>HAUNTIFIED</figcaption>
-                <audio controls aria-label="HAUNTIFIED" src="media/HAUNTIFIED.mp3"></audio>
-              </figure>
-              <figure class="audio-card">
-                <figcaption>Breakbound</figcaption>
-                <audio controls aria-label="Breakbound" src="media/breakcore.wav"></audio>
-              </figure>
-              <figure class="audio-card">
-                <figcaption>Celestifall</figcaption>
-                <audio controls aria-label="Celestifall" src="media/Celestifall.mp3"></audio>
-              </figure>
-            </div>
-          </article>
-
-          <article class="work-category">
-            <div class="work-heading">
-              <span class="card-number">03</span>
-              <h3>Extras</h3>
-            </div>
-            <p>Bonus content and other archival projects.</p>
-            <div class="media-grid">
-              <figure class="media-card">
-                <img src="media/big.png" alt="" />
-              </figure>
-              <figure class="media-card">
-                <img src="media/kart.png" alt="" />
-              </figure>
-              <figure class="media-card">
-                <img src="media/anhedonia.png" alt="" />
-              </figure>
-              <figure class="media-card">
-                <img src="media/bg.png" alt="" />
-              </figure>
-             <figure class="media-card">
-                <img src="media/than that.png" alt="" />
-              </figure>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- Games contributed section -->
-      <section id="games" class="section">
-        <div class="section-title">
-          <p class="eyebrow">Games</p>
-          <h2>Games I've Contributed To</h2>
-        </div>
-        <div class="games-list">
-          <div class="game-item">
-            <img src="media/KRN_thumbnail.png" alt="Kill Ragdoll NPCs " class="game-thumbnail" />
-            <h3>Kill Ragdoll NPCs</h3>
-            <p>Created by <strong>Fynex Studios</strong></p>
-            <a href="https://www.roblox.com/games/73819469561636/Kill-Ragdoll-NPCs" class="game-link" target="_blank" rel="noopener noreferrer">Visit Game</a>
-          </div>
-          <div class="game-item">
-            <img src="media/RFM_thumbnail.png" alt="Rofundme!" class="game-thumbnail" />
-            <h3>Rofundme!</h3>
-            <p>Created by <strong>Fynex Studios</strong></p>
-          </div>
-          <div class="game-item">
-            <img src="media/SNBG_thumbnail.png" alt="SuperNatural Battlegrounds" class="game-thumbnail" />
-            <h3>SuperNatural Battlegrounds</h3>
-            <p>Created by <strong>Satiated Studios</strong></p>
-            <a href="https://www.roblox.com/games/120751701522838/SuperNatural-Battlegrounds" class="game-link" target="_blank" rel="noopener noreferrer">Visit Game</a>
-          </div>
-          <div class="game-item">
-            <img src="media/UDG_thumbnail.png" alt="untitled donation game" class="game-thumbnail" />
-            <h3>untitled donation game</h3>
-            <p>Created by <strong>Voxelitize</strong></p>
-            <a href="https://www.roblox.com/games/88647550475219/untitled-donation-game" class="game-link" target="_blank" rel="noopener noreferrer">Visit Game</a>
-          </div>
-        </div>
-      </section>
-
-      <section id="services" class="section split-section">
-        <div class="section-title">
-          <p class="eyebrow">My Services</p>
-          <h2>SERVICES</h2>
-        </div>
-
-        <div class="service-list">
-          <div class="service-item">
-            <h3>VFX</h3>
-            <p>Almost any style VFX, ranging from pixelated, low poly, to highly detailed effects, like explosions, impacts, and auras!</p>
-          </div>
-          <div class="service-item">
-            <h3>Music Design</h3>
-            <p>Custom audio solutions and mood pieces for many stylized games.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="pricing" class="section pricing-section">
-        <div class="section-title">
-          <p class="eyebrow">Commission pricing</p>
-          <h2>PRICING</h2>
-        </div>
-
-        <div class="pricing-grid">
-          <article class="pricing-card">
-            <h3>VFX — Simple</h3>
-            <p>Small VFX details for minimal in-game effects.</p>
-            <ul>
-              <li><strong>Robux:</strong> 1,500-3,500</li>
-              <li><strong>USD:</strong> $13–$25</li>
-            </ul>
-          </article>
-          <article class="pricing-card">
-            <h3>VFX — Complex</h3>
-            <p>Larger cinematic VFX, custom animation systems, and detailed visual sequences.</p>
-            <ul>
-              <li><strong>Robux:</strong> 10,000-60,000</li>
-              <li><strong>USD:</strong> $75–$135</li>
-            </ul>
-          </article>
-          <article class="pricing-card">
-            <h3>Music — Simple</h3>
-            <p>Short background loops, ambient motifs, or simple game-ready music beds.</p>
-            <ul>
-              <li><strong>Robux:</strong> 2,000-6,000</li>
-              <li><strong>USD:</strong> $15–$55</li>
-            </ul>
-          </article>
-          <article class="pricing-card">
-            <h3>Music — Complex</h3>
-            <p>Full-length tracks, layered mixes, and custom sonic storytelling.</p>
-            <ul>
-              <li><strong>Robux:</strong> 13,000–65,000</li>
-              <li><strong>USD:</strong> $85–$150</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <section id="about" class="section about-section">
-        <div class="section-title">
-          <p class="eyebrow">Summary</p>
-          <h2>Summary of what I do as a developer</h2>
-        </div>
-        <p>
-          I am a passionate and dedicated Roblox Developer, with 3+ years of experience in creating VFX and Music Designing on FL Studio.
-          i have contributed to many games on the platform and wishing to keep doing that in the future.
-        </p>
-      </section>
-
-      <section id="contact" class="section contact-section">
-        <div class="section-title">
-          <p class="eyebrow">Contact</p> 
-          <h2>If you're interested in working together, feel free to reach out!</h2>
-        </div>
-        <div class="socials">
-          <div class="social-box">
-            <a href="https://www.roblox.com/users/3644919963" class="social-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-roblox"></i> Roblox: sortedsamp
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Roblox VFX Artist</p>
+          <h1>Visual effects<br /><em>with impact.</em></h1>
+          <p class="hero-lede">
+            I create polished, game-ready visual effects that help Roblox worlds feel alive,
+            responsive, and memorable.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#work">
+              Explore my work
+              <span aria-hidden="true">↗</span>
             </a>
+            <a class="btn btn-secondary" href="#contact">Start a project</a>
           </div>
-          <div class="social-box">
-            <a href="https://discord.com/users/1104101295649996970" class="social-link" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-discord"></i> Discord: sortedsample
+        </div>
+
+        <aside class="hero-art" aria-label="VFX artist profile">
+          <div class="hero-art-frame">
+            <img src="media/banner2.png" alt="Featured Roblox VFX artwork" />
+            <div class="frame-index">01 <span>/ 05</span></div>
+            <div class="frame-status">
+              <span class="status-dot"></span>
+              Available for commissions
+            </div>
+          </div>
+        </aside>
+
+        <div class="hero-meta">
+          <div>
+            <strong>3+</strong>
+            <span>Years on Roblox</span>
+          </div>
+          <div>
+            <strong>2023</strong>
+            <span>VFX journey began</span>
+          </div>
+          <div>
+            <strong>VFX</strong>
+            <span>Specialist focus</span>
+          </div>
+        </div>
+      </header>
+
+      <section id="work" class="showcase-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> Selected work</p>
+            <h2>VFX Showcase</h2>
+          </div>
+          <p class="section-number">01 — 05</p>
+        </div>
+
+        <div class="showcase-viewport">
+          <div class="showcase-track">
+            <figure class="showcase-card">
+              <img src="media/banner2.png" alt="VFX showcase banner 2" />
+              <figcaption><span>01</span> Stylized effect</figcaption>
+            </figure>
+            <figure class="showcase-card">
+              <img src="media/banner3.png" alt="VFX showcase banner 3" />
+              <figcaption><span>02</span> Combat VFX</figcaption>
+            </figure>
+            <figure class="showcase-card">
+              <img src="media/banner4.png" alt="VFX showcase banner 4" />
+              <figcaption><span>03</span> Particle design</figcaption>
+            </figure>
+            <figure class="showcase-card">
+              <img src="media/trans.png" alt="Transition VFX showcase" />
+              <figcaption><span>04</span> Transition effects</figcaption>
+            </figure>
+            <figure class="showcase-card">
+              <img src="media/barn.png" alt="Barn VFX showcase" />
+              <figcaption><span>05</span> Environmental VFX</figcaption>
+            </figure>
+            <figure class="showcase-card">
+              <img src="media/sworidng.png" alt="Additional VFX artwork" />
+              <figcaption><span>06</span> Visual sequence</figcaption>
+            </figure>
+
+            <figure class="showcase-card" aria-hidden="true">
+              <img src="media/banner2.png" alt="" />
+            </figure>
+            <figure class="showcase-card" aria-hidden="true">
+              <img src="media/banner3.png" alt="" />
+            </figure>
+            <figure class="showcase-card" aria-hidden="true">
+              <img src="media/banner4.png" alt="" />
+            </figure>
+            <figure class="showcase-card" aria-hidden="true">
+              <img src="media/trans.png" alt="" />
+            </figure>
+            <figure class="showcase-card" aria-hidden="true">
+              <img src="media/barn.png" alt="" />
+            </figure>
+            <figure class="showcase-card" aria-hidden="true">
+              <img src="media/sworidng.png" alt="" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="games" class="games-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> Collaborations</p>
+            <h2>Games Contributed To</h2>
+          </div>
+          <p class="section-number">Selected projects</p>
+        </div>
+
+        <div class="games-grid">
+          <article class="game-card">
+            <a href="https://www.roblox.com/games/73819469561636/Kill-Ragdoll-NPCs" target="_blank" rel="noopener noreferrer">
+              <div class="game-image">
+                <img src="media/KRN_thumbnail.png" alt="Kill Ragdoll NPCs thumbnail" />
+                <span class="game-arrow">↗</span>
+              </div>
+              <div class="game-info">
+                <h3>Kill Ragdoll NPCs</h3>
+                <p>Fynex Studios</p>
+              </div>
             </a>
+          </article>
+
+          <article class="game-card">
+            <a href="https://www.roblox.com/games/124457109706616/Donation-Bay" target="_blank" rel="noopener noreferrer">
+              <div class="game-image">
+                <img src="media/donobay.png" alt="Donation Bay thumbnail" />
+                <span class="game-arrow">↗</span>
+              </div>
+              <div class="game-info">
+                <h3>Donation Bay</h3>
+                <p>Playable experience</p>
+              </div>
+            </a>
+          </article>
+
+          <article class="game-card">
+            <div class="game-image">
+              <img src="media/RFM_thumbnail.png" alt="RoFundMe thumbnail" />
+            </div>
+            <div class="game-info">
+              <h3>RoFundMe</h3>
+              <p>Fynex Studios</p>
+            </div>
+          </article>
+
+          <article class="game-card">
+            <a href="https://www.roblox.com/games/88647550475219/untitled-donation-game" target="_blank" rel="noopener noreferrer">
+              <div class="game-image">
+                <img src="media/UDG_thumbnail.png" alt="untitled donation game thumbnail" />
+                <span class="game-arrow">↗</span>
+              </div>
+              <div class="game-info">
+                <h3>untitled donation game</h3>
+                <p>Voxelitize</p>
+              </div>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section id="services" class="commission-section">
+        <div class="commission-copy">
+          <p class="eyebrow"><span></span> Commissions</p>
+          <h2>Every project is scoped<br />around the vision.</h2>
+        </div>
+        <div class="commission-message">
+          <p>
+            Based off of request, pricing will vary depending on whether I'm being hired or commissioned.
+            If you're interested, contact me and we can discuss the scope, style, and direction.
+          </p>
+          <a class="text-link" href="#contact">Discuss a project <span>↗</span></a>
+        </div>
+      </section>
+
+      <section id="about" class="about-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> About</p>
+            <h2>Built for the screen.</h2>
           </div>
+        </div>
+        <div class="about-grid">
+          <p class="about-highlight">
+            Crafting VFX that turns moments into experiences.
+          </p>
+          <div class="about-copy">
+            <p>
+              I am a dedicated Roblox VFX artist focused on creating expressive, polished effects
+              for games and interactive experiences. With more than three years on the platform
+              and a VFX journey that began in 2023, I build visuals that communicate motion,
+              atmosphere, impact, and player feedback.
+            </p>
+            <p>
+              From stylized abilities and combat effects to environmental details and transitions,
+              I care about clean execution, strong readability, and making every effect feel at home
+              within the project.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact-section">
+        <p class="eyebrow"><span></span> Start a conversation</p>
+        <h2>Have a project<br />in mind?</h2>
+        <p>Let’s create something worth seeing.</p>
+        <div class="contact-links">
+          <a href="https://www.roblox.com/users/3644919963" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-roblox" aria-hidden="true"></i>
+            <span>
+              <small>Roblox</small>
+              sortedsamp
+            </span>
+            <b>↗</b>
+          </a>
+          <a href="https://discord.com/users/1104101295649996970" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-discord" aria-hidden="true"></i>
+            <span>
+              <small>Discord</small>
+              sortedsample
+            </span>
+            <b>↗</b>
+          </a>
         </div>
       </section>
     </main>
+
+    <footer>
+      <a class="brand" href="#">
+        <span class="brand-mark">S</span>
+        <span>SAMPLICITY</span>
+      </a>
+      <p>Roblox VFX Artist</p>
+      <a href="#">Back to top ↑</a>
+    </footer>
 
     <script src="script.js"></script>
   </body>

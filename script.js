@@ -1,64 +1,65 @@
+const pageLoader = document.getElementById('pageLoader');
 const toggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
-const pageLoader = document.getElementById('pageLoader');
-const loaderRing = document.getElementById('loaderRing');
+const navItems = document.querySelectorAll('.nav-links a[href^="#"]');
 
-const RING_CIRCUMFERENCE = 289.027;
-const MIN_HOLD_MS = 600;
-
-function setRingProgress(pct) {
-  if (!loaderRing) return;
-  const clamped = Math.max(0, Math.min(100, pct));
-  const offset = RING_CIRCUMFERENCE * (1 - clamped / 100);
-  loaderRing.style.strokeDashoffset = offset;
-}
-
-function dismissLoader() {
+const dismissLoader = () => {
   if (!pageLoader) return;
-  setRingProgress(100);
-  setTimeout(() => {
-    pageLoader.classList.add('hidden');
-    setTimeout(() => pageLoader.remove(), 900);
-  }, 400);
-}
+  pageLoader.classList.add('hidden');
+  setTimeout(() => pageLoader.remove(), 800);
+};
 
 if (pageLoader) {
-  // Simulated progress while the loader is visible.
-  let progress = 8;
-  setRingProgress(progress);
-  const tick = setInterval(() => {
-    progress += (90 - progress) * 0.08;
-    setRingProgress(progress);
-    if (progress > 89) clearInterval(tick);
-  }, 120);
-
   const start = performance.now();
-  let finished = false;
   const finish = () => {
-    if (finished) return;
-    finished = true;
-    clearInterval(tick);
-    const elapsed = performance.now() - start;
-    const wait = Math.max(0, MIN_HOLD_MS - elapsed);
-    setTimeout(dismissLoader, wait);
+    const remaining = Math.max(0, 600 - (performance.now() - start));
+    setTimeout(dismissLoader, remaining);
   };
 
-  // Dismiss as soon as the DOM is ready. Don't wait for the full 'load'
-  // event — on media-heavy pages (videos/audio) it can stall for many
-  // seconds, which makes the loading screen feel stuck.
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', finish, { once: true });
   } else {
     finish();
   }
-  // Safety net: never let the loader hang indefinitely.
-  setTimeout(finish, 3000);
+  setTimeout(dismissLoader, 3000);
 }
 
 if (toggle && navLinks) {
+  const closeMenu = () => {
+    toggle.classList.remove('active');
+    toggle.setAttribute('aria-expanded', 'false');
+    navLinks.classList.remove('open');
+    document.body.classList.remove('menu-open');
+  };
+
   toggle.addEventListener('click', () => {
-    navLinks.classList.toggle('open');
+    const isOpen = navLinks.classList.toggle('open');
+    toggle.classList.toggle('active', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    document.body.classList.toggle('menu-open', isOpen);
   });
+
+  navItems.forEach((link) => link.addEventListener('click', closeMenu));
 }
 
-// test change 08/04/2026 14:14:32
+const sections = [...document.querySelectorAll('main section[id]')];
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+      if (!visible) return;
+      navItems.forEach((link) => {
+        link.classList.toggle(
+          'active',
+          link.getAttribute('href') === `#${visible.target.id}`
+        );
+      });
+    },
+    { rootMargin: '-20% 0px -65%', threshold: [0.05, 0.25] }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+}
