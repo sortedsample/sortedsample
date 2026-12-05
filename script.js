@@ -332,6 +332,58 @@ const lightboxVideo = document.getElementById('lightboxVideo');
 const lightboxClose = document.querySelector('.lightbox-close');
 
 if (showcaseLightbox && lightboxImage && lightboxVideo && lightboxClose) {
+  const visibleVideoPreviews = new Set();
+  const syncVideoPreviews = () => {
+    const shouldPlay = !document.hidden && !prefersReducedMotion.matches && !showcaseLightbox.open;
+    visibleVideoPreviews.forEach((preview) => {
+      if (shouldPlay && preview.paused) {
+        preview.play().catch((error) => {
+          if (error.name !== 'AbortError') {
+            console.error('Unable to play showcase video preview:', error);
+          }
+        });
+      } else if (!shouldPlay && !preview.paused && preview.readyState >= 2) {
+        preview.pause();
+      }
+    });
+  };
+  const videoPreviews = document.querySelectorAll('.video-preview');
+
+  if ('IntersectionObserver' in window) {
+    const videoPreviewObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          visibleVideoPreviews.add(entry.target);
+        } else {
+          visibleVideoPreviews.delete(entry.target);
+          if (entry.target.readyState >= 2) {
+            entry.target.pause();
+          }
+        }
+      });
+      syncVideoPreviews();
+    }, { rootMargin: '0px 240px', threshold: 0.01 });
+
+    videoPreviews.forEach((preview) => {
+      preview.addEventListener('loadeddata', () => {
+        const shouldPlay = visibleVideoPreviews.has(preview) &&
+          !document.hidden && !prefersReducedMotion.matches && !showcaseLightbox.open;
+        if (!shouldPlay && !preview.paused) {
+          preview.pause();
+        }
+      });
+      videoPreviewObserver.observe(preview);
+    });
+  } else {
+    videoPreviews.forEach((preview) => visibleVideoPreviews.add(preview));
+    syncVideoPreviews();
+  }
+
+  document.addEventListener('visibilitychange', syncVideoPreviews);
+  if (typeof prefersReducedMotion.addEventListener === 'function') {
+    prefersReducedMotion.addEventListener('change', syncVideoPreviews);
+  }
+
   document.querySelectorAll('.showcase-image-button[data-full-image]').forEach((button) => {
     button.addEventListener('click', () => {
       const sourceImage = button.querySelector('img');
@@ -347,6 +399,7 @@ if (showcaseLightbox && lightboxImage && lightboxVideo && lightboxClose) {
       lightboxImage.src = button.dataset.fullImage;
       lightboxImage.alt = sourceImage.alt;
       showcaseLightbox.showModal();
+      syncVideoPreviews();
       document.body.classList.add('lightbox-open');
     });
   });
@@ -361,8 +414,8 @@ if (showcaseLightbox && lightboxImage && lightboxVideo && lightboxClose) {
       lightboxVideo.muted = false;
       lightboxVideo.load();
       showcaseLightbox.showModal();
+      syncVideoPreviews();
       document.body.classList.add('lightbox-open');
-      document.querySelectorAll('.video-preview').forEach((preview) => preview.pause());
 
       lightboxVideo.play().catch((error) => {
         console.error('Unable to start showcase video playback:', error);
@@ -385,11 +438,7 @@ if (showcaseLightbox && lightboxImage && lightboxVideo && lightboxClose) {
     lightboxImage.alt = '';
     lightboxImage.hidden = false;
     document.body.classList.remove('lightbox-open');
-    document.querySelectorAll('.video-preview').forEach((preview) => {
-      preview.play().catch((error) => {
-        console.error('Unable to resume showcase video preview:', error);
-      });
-    });
+    syncVideoPreviews();
   });
 }
 

@@ -26,7 +26,7 @@ $action = {
     $addResult = git add -A 2>&1
     Write-Host "git add output: $addResult"
     # Commit with a generic message and capture output
-    $commitResult = git commit -m "new change" 2>&1
+    $commitResult = git commit -m "new change" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>" 2>&1
     Write-Host "git commit output: $commitResult"
     # Push the commit to the remote repository (main branch) and capture output
     $pushResult = git push origin main 2>&1
