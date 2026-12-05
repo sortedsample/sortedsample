@@ -671,8 +671,8 @@ video {
 
 .contact-section h2 {
   margin: 0;
-  font-size: clamp(4rem, 8vw, 8.5rem);
-  line-height: 0.9;
+  font-size: clamp(3.6rem, 7.2vw, 7.6rem);
+  line-height: 0.98;
 }
 
 .contact-section > p:not(.eyebrow) {
@@ -990,7 +990,7 @@ footer > a:last-child {
   }
 
   .contact-section h2 {
-    font-size: 3.8rem;
+    font-size: clamp(2.7rem, 11vw, 3.3rem);
   }
 
   footer {
