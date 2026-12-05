@@ -487,26 +487,6 @@ video {
   transform: scale(1.035);
 }
 
-.showcase-card figcaption {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 14px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 14px;
-  background: rgba(8, 13, 18, 0.82);
-  backdrop-filter: blur(12px);
-  font-size: 0.78rem;
-  font-weight: 700;
-}
-
-.showcase-card figcaption span {
-  color: var(--accent);
-  font-family: "Space Grotesk", sans-serif;
-}
-
 @keyframes showcase-scroll {
   to {
     transform: translateX(-50%);
