@@ -358,3 +358,72 @@ if (showcaseLightbox && lightboxImage && lightboxClose) {
     document.body.classList.remove('lightbox-open');
   });
 }
+
+const heroSlideshowImage = document.querySelector('[data-hero-slideshow]');
+const heroFrameNumber = document.querySelector('[data-frame-current]');
+const heroSlides = [
+  { src: 'media/banner2.png', alt: 'Roblox VFX showcase artwork: Banner 2' },
+  { src: 'media/banner3.png', alt: 'Roblox VFX showcase artwork: Banner 3' },
+  { src: 'media/banner4.png', alt: 'Roblox VFX showcase artwork: Banner 4' },
+  { src: 'media/trans.png', alt: 'Roblox VFX showcase artwork: Transition' },
+  { src: 'media/barn.png', alt: 'Roblox VFX showcase artwork: Barn' },
+];
+
+if (heroSlideshowImage && heroFrameNumber) {
+  let activeHeroSlide = 0;
+  let slideshowInterval = 0;
+  let transitionTimeout = 0;
+
+  const showNextHeroSlide = () => {
+    activeHeroSlide = (activeHeroSlide + 1) % heroSlides.length;
+    const nextSlide = heroSlides[activeHeroSlide];
+    heroSlideshowImage.classList.add('is-transitioning');
+
+    transitionTimeout = window.setTimeout(() => {
+      heroSlideshowImage.src = nextSlide.src;
+      heroSlideshowImage.alt = nextSlide.alt;
+      heroFrameNumber.textContent = String(activeHeroSlide + 1).padStart(2, '0');
+      window.requestAnimationFrame(() => {
+        heroSlideshowImage.classList.remove('is-transitioning');
+      });
+      transitionTimeout = 0;
+    }, 250);
+  };
+
+  const startHeroSlideshow = () => {
+    if (prefersReducedMotion.matches || document.hidden || slideshowInterval) return;
+    slideshowInterval = window.setInterval(showNextHeroSlide, 2800);
+  };
+
+  const stopHeroSlideshow = () => {
+    if (slideshowInterval) {
+      window.clearInterval(slideshowInterval);
+      slideshowInterval = 0;
+    }
+    if (transitionTimeout) {
+      window.clearTimeout(transitionTimeout);
+      transitionTimeout = 0;
+      heroSlideshowImage.classList.remove('is-transitioning');
+    }
+  };
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopHeroSlideshow();
+    } else {
+      startHeroSlideshow();
+    }
+  });
+
+  if (typeof prefersReducedMotion.addEventListener === 'function') {
+    prefersReducedMotion.addEventListener('change', (event) => {
+      if (event.matches) {
+        stopHeroSlideshow();
+      } else {
+        startHeroSlideshow();
+      }
+    });
+  }
+
+  startHeroSlideshow();
+}

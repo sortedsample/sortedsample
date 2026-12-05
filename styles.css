@@ -337,6 +337,12 @@ video {
   height: 520px;
   object-fit: cover;
   filter: saturate(0.85) contrast(1.05);
+  transition: opacity 350ms ease, transform 500ms ease;
+}
+
+.hero-art-frame img.is-transitioning {
+  opacity: 0.12;
+  transform: scale(1.015);
 }
 
 .frame-index {
@@ -351,6 +357,11 @@ video {
 
 .frame-index span {
   color: var(--muted);
+}
+
+.frame-index strong {
+  color: var(--text);
+  font-weight: inherit;
 }
 
 .frame-status {
@@ -1103,6 +1114,10 @@ footer > a:last-child {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-art-frame img {
+    transition: none;
   }
 
   .showcase-track,
