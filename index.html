@@ -104,57 +104,89 @@
         <div class="showcase-viewport">
           <div class="showcase-track">
             <figure class="showcase-card">
-              <img src="media/banner2.png" alt="VFX showcase banner 2" />
+              <button class="showcase-image-button" type="button" data-full-image="media/banner2.png" aria-label="View full-size image: VFX showcase banner 2">
+                <img src="media/banner2.png" alt="VFX showcase banner 2" />
+              </button>
               <figcaption><span>01</span></figcaption>
             </figure>
             <figure class="showcase-card">
-              <img src="media/banner3.png" alt="VFX showcase banner 3" />
+              <button class="showcase-image-button" type="button" data-full-image="media/banner3.png" aria-label="View full-size image: VFX showcase banner 3">
+                <img src="media/banner3.png" alt="VFX showcase banner 3" />
+              </button>
               <figcaption><span>02</span></figcaption>
             </figure>
             <figure class="showcase-card">
-              <img src="media/banner4.png" alt="VFX showcase banner 4" />
+              <button class="showcase-image-button" type="button" data-full-image="media/banner4.png" aria-label="View full-size image: VFX showcase banner 4">
+                <img src="media/banner4.png" alt="VFX showcase banner 4" />
+              </button>
               <figcaption><span>03</span></figcaption>
             </figure>
             <figure class="showcase-card">
-              <img src="media/trans.png" alt="Transition VFX showcase" />
+              <button class="showcase-image-button" type="button" data-full-image="media/trans.png" aria-label="View full-size image: Transition VFX showcase">
+                <img src="media/trans.png" alt="Transition VFX showcase" />
+              </button>
               <figcaption><span>04</span></figcaption>
             </figure>
             <figure class="showcase-card">
-              <img src="media/barn.png" alt="Barn VFX showcase" />
+              <button class="showcase-image-button" type="button" data-full-image="media/barn.png" aria-label="View full-size image: Barn VFX showcase">
+                <img src="media/barn.png" alt="Barn VFX showcase" />
+              </button>
               <figcaption><span>05</span></figcaption>
             </figure>
             <figure class="showcase-card">
-              <img src="media/sworidng.png" alt="Additional VFX artwork" />
+              <button class="showcase-image-button" type="button" data-full-image="media/sworidng.png" aria-label="View full-size image: Additional VFX artwork">
+                <img src="media/sworidng.png" alt="Additional VFX artwork" />
+              </button>
               <figcaption><span>06</span></figcaption>
             </figure>
 
             <figure class="showcase-card" aria-hidden="true">
-              <img src="media/banner2.png" alt="" />
+              <button class="showcase-image-button" type="button" data-full-image="media/banner2.png" tabindex="-1">
+                <img src="media/banner2.png" alt="" />
+              </button>
               <figcaption><span>01</span></figcaption>
             </figure>
             <figure class="showcase-card" aria-hidden="true">
-              <img src="media/banner3.png" alt="" />
+              <button class="showcase-image-button" type="button" data-full-image="media/banner3.png" tabindex="-1">
+                <img src="media/banner3.png" alt="" />
+              </button>
               <figcaption><span>02</span></figcaption>
             </figure>
             <figure class="showcase-card" aria-hidden="true">
-              <img src="media/banner4.png" alt="" />
+              <button class="showcase-image-button" type="button" data-full-image="media/banner4.png" tabindex="-1">
+                <img src="media/banner4.png" alt="" />
+              </button>
               <figcaption><span>03</span></figcaption>
             </figure>
             <figure class="showcase-card" aria-hidden="true">
-              <img src="media/trans.png" alt="" />
+              <button class="showcase-image-button" type="button" data-full-image="media/trans.png" tabindex="-1">
+                <img src="media/trans.png" alt="" />
+              </button>
               <figcaption><span>04</span></figcaption>
             </figure>
             <figure class="showcase-card" aria-hidden="true">
-              <img src="media/barn.png" alt="" />
+              <button class="showcase-image-button" type="button" data-full-image="media/barn.png" tabindex="-1">
+                <img src="media/barn.png" alt="" />
+              </button>
               <figcaption><span>05</span></figcaption>
             </figure>
             <figure class="showcase-card" aria-hidden="true">
-              <img src="media/sworidng.png" alt="" />
+              <button class="showcase-image-button" type="button" data-full-image="media/sworidng.png" tabindex="-1">
+                <img src="media/sworidng.png" alt="" />
+              </button>
               <figcaption><span>06</span></figcaption>
             </figure>
           </div>
         </div>
       </section>
+
+      <dialog class="showcase-lightbox" id="showcaseLightbox" aria-label="Full-size showcase image">
+        <div class="lightbox-header">
+          <span>VFX Showcase</span>
+          <button class="lightbox-close" type="button" aria-label="Close image viewer">×</button>
+        </div>
+        <img class="lightbox-image" id="lightboxImage" alt="" />
+      </dialog>
 
       <section id="games" class="games-section">
         <div class="section-heading">

@@ -325,3 +325,36 @@ if (sparkleCanvas && !prefersReducedMotion.matches) {
     frameId = window.requestAnimationFrame(animateSparkles);
   }
 }
+
+const showcaseLightbox = document.getElementById('showcaseLightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxClose = document.querySelector('.lightbox-close');
+
+if (showcaseLightbox && lightboxImage && lightboxClose) {
+  document.querySelectorAll('.showcase-image-button[data-full-image]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const sourceImage = button.querySelector('img');
+      if (!sourceImage) {
+        console.error('Showcase image button is missing its image.');
+        return;
+      }
+
+      lightboxImage.src = button.dataset.fullImage;
+      lightboxImage.alt = sourceImage.alt;
+      showcaseLightbox.showModal();
+      document.body.classList.add('lightbox-open');
+    });
+  });
+
+  lightboxClose.addEventListener('click', () => showcaseLightbox.close());
+  showcaseLightbox.addEventListener('click', (event) => {
+    if (event.target === showcaseLightbox) {
+      showcaseLightbox.close();
+    }
+  });
+  showcaseLightbox.addEventListener('close', () => {
+    lightboxImage.removeAttribute('src');
+    lightboxImage.alt = '';
+    document.body.classList.remove('lightbox-open');
+  });
+}
