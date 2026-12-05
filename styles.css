@@ -1,14 +1,14 @@
 :root {
-  --bg: #080d12;
-  --bg-soft: #0d141b;
-  --panel: #111922;
-  --panel-light: #17212b;
+  --bg: #0b0910;
+  --bg-soft: #110d18;
+  --panel: #15111e;
+  --panel-light: #1d1728;
   --text: #f4f7f8;
-  --muted: #99a7b3;
-  --accent: #78c7d5;
-  --accent-bright: #a8edf3;
-  --warm: #e7d3af;
-  --border: rgba(180, 210, 220, 0.14);
+  --muted: #aaa1b8;
+  --accent: #b18aff;
+  --accent-bright: #d7c3ff;
+  --warm: #c9adf5;
+  --border: rgba(196, 170, 235, 0.15);
   --container: 1380px;
 }
 
@@ -58,8 +58,8 @@ video {
   inset: 0;
   opacity: 0.12;
   background-image:
-    linear-gradient(rgba(180, 210, 220, 0.12) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(180, 210, 220, 0.12) 1px, transparent 1px);
+    linear-gradient(rgba(196, 170, 235, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 170, 235, 0.12) 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: linear-gradient(to bottom, black 0%, transparent 72%);
 }
@@ -84,7 +84,7 @@ video {
   height: 420px;
   left: -260px;
   top: 48%;
-  background: #455b78;
+  background: #594276;
 }
 
 .navbar {
@@ -121,7 +121,7 @@ video {
   border-radius: 50%;
   color: var(--accent-bright);
   letter-spacing: 0;
-  box-shadow: inset 0 0 16px rgba(120, 199, 213, 0.12);
+  box-shadow: inset 0 0 16px rgba(177, 138, 255, 0.16);
 }
 
 .nav-links {
@@ -268,7 +268,7 @@ video {
 
 .btn-primary {
   background: var(--accent);
-  color: #091116;
+  color: #100b18;
 }
 
 .btn-primary:hover {
@@ -364,8 +364,8 @@ video {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #77dfb2;
-  box-shadow: 0 0 12px #77dfb2;
+  background: #c6a9ff;
+  box-shadow: 0 0 12px #b18aff;
 }
 
 .hero-meta {
@@ -522,7 +522,7 @@ video {
 
 .game-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(120, 199, 213, 0.42);
+  border-color: rgba(177, 138, 255, 0.48);
 }
 
 .game-card a {
@@ -593,7 +593,7 @@ video {
   align-items: end;
   border: 1px solid var(--border);
   background:
-    linear-gradient(135deg, rgba(120, 199, 213, 0.08), transparent 55%),
+    linear-gradient(135deg, rgba(177, 138, 255, 0.1), transparent 55%),
     var(--panel);
 }
 
@@ -788,7 +788,7 @@ footer > a:last-child {
   color: var(--accent-bright);
   font-family: "Space Grotesk", sans-serif;
   font-size: 1.8rem;
-  box-shadow: 0 0 50px rgba(120, 199, 213, 0.14);
+  box-shadow: 0 0 50px rgba(177, 138, 255, 0.18);
   animation: loader-pulse 1.8s ease-in-out infinite;
 }
 
@@ -803,7 +803,7 @@ footer > a:last-child {
 @keyframes loader-pulse {
   50% {
     transform: scale(1.05);
-    box-shadow: 0 0 70px rgba(120, 199, 213, 0.24);
+    box-shadow: 0 0 70px rgba(177, 138, 255, 0.3);
   }
 }
 
