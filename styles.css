@@ -436,6 +436,10 @@ video {
   padding: 120px 24px;
 }
 
+.video-showcase {
+  border-top: 1px solid var(--border);
+}
+
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -509,6 +513,54 @@ video {
   outline-offset: -4px;
 }
 
+.showcase-video-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--bg);
+  cursor: zoom-in;
+}
+
+.showcase-video-button:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: -4px;
+}
+
+.video-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding-left: 3px;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 50%;
+  background: rgba(11, 9, 16, 0.52);
+  color: white;
+  font-size: 0.85rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+
+.showcase-video-button:hover .video-play-icon,
+.showcase-video-button:focus-visible .video-play-icon {
+  opacity: 1;
+}
+
 .showcase-card:hover img {
   transform: scale(1.035);
 }
@@ -525,6 +577,7 @@ video {
   backdrop-filter: blur(12px);
   font-size: 0.78rem;
   font-weight: 700;
+  pointer-events: none;
 }
 
 .showcase-card figcaption span {
@@ -588,6 +641,16 @@ body.lightbox-open {
   max-height: calc(100vh - 100px);
   object-fit: contain;
   background: var(--bg);
+}
+
+.lightbox-video {
+  width: 100%;
+  max-height: calc(100vh - 100px);
+  background: var(--bg);
+}
+
+.showcase-lightbox [hidden] {
+  display: none !important;
 }
 
 @keyframes showcase-scroll {
@@ -1042,6 +1105,12 @@ footer > a:last-child {
     height: 230px;
   }
 
+  .video-play-icon {
+    width: 42px;
+    height: 42px;
+    opacity: 1;
+  }
+
   .games-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1123,6 +1192,10 @@ footer > a:last-child {
   .showcase-track,
   .loader-mark {
     animation: none;
+  }
+
+  .video-play-icon {
+    transition: none;
   }
 
   .sparkle-canvas {

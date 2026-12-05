@@ -328,9 +328,10 @@ if (sparkleCanvas && !prefersReducedMotion.matches) {
 
 const showcaseLightbox = document.getElementById('showcaseLightbox');
 const lightboxImage = document.getElementById('lightboxImage');
+const lightboxVideo = document.getElementById('lightboxVideo');
 const lightboxClose = document.querySelector('.lightbox-close');
 
-if (showcaseLightbox && lightboxImage && lightboxClose) {
+if (showcaseLightbox && lightboxImage && lightboxVideo && lightboxClose) {
   document.querySelectorAll('.showcase-image-button[data-full-image]').forEach((button) => {
     button.addEventListener('click', () => {
       const sourceImage = button.querySelector('img');
@@ -339,10 +340,33 @@ if (showcaseLightbox && lightboxImage && lightboxClose) {
         return;
       }
 
+      lightboxVideo.pause();
+      lightboxVideo.removeAttribute('src');
+      lightboxVideo.hidden = true;
+      lightboxImage.hidden = false;
       lightboxImage.src = button.dataset.fullImage;
       lightboxImage.alt = sourceImage.alt;
       showcaseLightbox.showModal();
       document.body.classList.add('lightbox-open');
+    });
+  });
+
+  document.querySelectorAll('.showcase-video-button[data-full-video]').forEach((button) => {
+    button.addEventListener('click', () => {
+      lightboxImage.hidden = true;
+      lightboxImage.removeAttribute('src');
+      lightboxImage.alt = '';
+      lightboxVideo.hidden = false;
+      lightboxVideo.src = button.dataset.fullVideo;
+      lightboxVideo.muted = false;
+      lightboxVideo.load();
+      showcaseLightbox.showModal();
+      document.body.classList.add('lightbox-open');
+      document.querySelectorAll('.video-preview').forEach((preview) => preview.pause());
+
+      lightboxVideo.play().catch((error) => {
+        console.error('Unable to start showcase video playback:', error);
+      });
     });
   });
 
@@ -353,9 +377,19 @@ if (showcaseLightbox && lightboxImage && lightboxClose) {
     }
   });
   showcaseLightbox.addEventListener('close', () => {
+    lightboxVideo.pause();
+    lightboxVideo.removeAttribute('src');
+    lightboxVideo.load();
+    lightboxVideo.hidden = true;
     lightboxImage.removeAttribute('src');
     lightboxImage.alt = '';
+    lightboxImage.hidden = false;
     document.body.classList.remove('lightbox-open');
+    document.querySelectorAll('.video-preview').forEach((preview) => {
+      preview.play().catch((error) => {
+        console.error('Unable to resume showcase video preview:', error);
+      });
+    });
   });
 }
 
