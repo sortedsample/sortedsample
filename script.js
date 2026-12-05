@@ -63,3 +63,51 @@ if ('IntersectionObserver' in window) {
 
   sections.forEach((section) => observer.observe(section));
 }
+
+const gameVisitCounts = [...document.querySelectorAll('[data-universe-id]')];
+if (gameVisitCounts.length) {
+  let isRefreshingVisits = false;
+
+  const refreshGameVisitCounts = async () => {
+    if (isRefreshingVisits) return;
+    isRefreshingVisits = true;
+
+    try {
+      const response = await fetch('/api/roblox-visits');
+      if (!response.ok) {
+        throw new Error(`Visit count request failed with status ${response.status}.`);
+      }
+
+      const result = await response.json();
+      if (!result || !Array.isArray(result.data)) {
+        throw new Error('Visit count response has an invalid format.');
+      }
+
+      const visitsByUniverse = new Map(
+        result.data.map((game) => [String(game.universeId), game.visits])
+      );
+
+      gameVisitCounts.forEach((element) => {
+        const visits = visitsByUniverse.get(element.dataset.universeId);
+        if (!Number.isSafeInteger(visits) || visits < 0) {
+          element.textContent = 'Unavailable';
+          return;
+        }
+
+        element.textContent = new Intl.NumberFormat().format(visits);
+      });
+    } catch (error) {
+      console.error('Unable to load Roblox game visit counts:', error);
+      gameVisitCounts.forEach((element) => {
+        if (element.textContent === 'Loading…') {
+          element.textContent = 'Unavailable';
+        }
+      });
+    } finally {
+      isRefreshingVisits = false;
+    }
+  };
+
+  refreshGameVisitCounts();
+  window.setInterval(refreshGameVisitCounts, 5 * 60 * 1000);
+}

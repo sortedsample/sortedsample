@@ -583,6 +583,22 @@ video {
   letter-spacing: 0.08em;
 }
 
+.game-info .game-visits {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.game-visits strong {
+  color: var(--accent-bright);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .commission-section {
   max-width: var(--container);
   margin: 0 auto 120px;
