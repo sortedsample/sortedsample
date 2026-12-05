@@ -111,3 +111,217 @@ if (gameVisitCounts.length) {
   refreshGameVisitCounts();
   window.setInterval(refreshGameVisitCounts, 5 * 60 * 1000);
 }
+
+const sparkleCanvas = document.getElementById('sparkleCanvas');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+if (sparkleCanvas && !prefersReducedMotion.matches) {
+  const context = sparkleCanvas.getContext('2d');
+
+  if (!context) {
+    console.error('Unable to initialize the decorative sparkle canvas.');
+  } else {
+    const palette = getComputedStyle(document.documentElement);
+    const accent = palette.getPropertyValue('--accent').trim();
+    const accentBright = palette.getPropertyValue('--accent-bright').trim();
+    const stars = [];
+    const particles = [];
+    const impacts = [];
+    let width = 0;
+    let height = 0;
+    let frameId = 0;
+    let lastFrameTime = 0;
+    let lastPointer = null;
+
+    const drawSparkle = (x, y, size, alpha, color) => {
+      context.save();
+      context.globalAlpha = alpha;
+      context.strokeStyle = color;
+      context.fillStyle = color;
+      context.lineWidth = Math.max(0.5, size * 0.3);
+      context.shadowColor = color;
+      context.shadowBlur = size * 4;
+      context.beginPath();
+      context.moveTo(x - size, y);
+      context.lineTo(x + size, y);
+      context.moveTo(x, y - size);
+      context.lineTo(x, y + size);
+      context.stroke();
+      context.beginPath();
+      context.arc(x, y, size * 0.35, 0, Math.PI * 2);
+      context.fill();
+      context.restore();
+    };
+
+    const resizeCanvas = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+      sparkleCanvas.width = Math.round(width * pixelRatio);
+      sparkleCanvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      const starCount = Math.min(90, Math.max(28, Math.round((width * height) / 22000)));
+      stars.length = 0;
+      for (let index = 0; index < starCount; index += 1) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 0.5 + Math.random() * 1.2,
+          speed: 2 + Math.random() * 7,
+          phase: Math.random() * Math.PI * 2,
+          twinkleSpeed: 0.7 + Math.random() * 1.8,
+        });
+      }
+    };
+
+    const addTrailSparkle = (x, y) => {
+      particles.push({
+        x,
+        y,
+        velocityX: (Math.random() - 0.5) * 24,
+        velocityY: (Math.random() - 0.5) * 24,
+        size: 1 + Math.random() * 1.8,
+        life: 0.35 + Math.random() * 0.25,
+        maxLife: 0.6,
+        color: Math.random() > 0.35 ? accentBright : accent,
+      });
+    };
+
+    const addImpact = (x, y) => {
+      impacts.push({ x, y, age: 0, duration: 0.42 });
+
+      const particleCount = 14;
+      for (let index = 0; index < particleCount; index += 1) {
+        const angle = (index / particleCount) * Math.PI * 2 + Math.random() * 0.2;
+        const speed = 34 + Math.random() * 82;
+        const life = 0.45 + Math.random() * 0.35;
+        particles.push({
+          x,
+          y,
+          velocityX: Math.cos(angle) * speed,
+          velocityY: Math.sin(angle) * speed,
+          size: 1.2 + Math.random() * 2,
+          life,
+          maxLife: life,
+          color: Math.random() > 0.3 ? accentBright : accent,
+        });
+      }
+
+      if (particles.length > 180) {
+        particles.splice(0, particles.length - 180);
+      }
+    };
+
+    const animateSparkles = (time) => {
+      frameId = window.requestAnimationFrame(animateSparkles);
+      const delta = lastFrameTime
+        ? Math.min((time - lastFrameTime) / 1000, 0.04)
+        : 0;
+      lastFrameTime = time;
+      context.clearRect(0, 0, width, height);
+
+      stars.forEach((star) => {
+        star.y += star.speed * delta;
+        star.x += Math.sin(time * 0.00025 + star.phase) * delta * 4;
+        if (star.y > height + 2) {
+          star.y = -2;
+          star.x = Math.random() * width;
+        }
+
+        const twinkle = 0.25 + (Math.sin(time * 0.001 * star.twinkleSpeed + star.phase) + 1) * 0.28;
+        drawSparkle(star.x, star.y, star.size, twinkle, accentBright);
+      });
+
+      for (let index = impacts.length - 1; index >= 0; index -= 1) {
+        const impact = impacts[index];
+        impact.age += delta;
+        if (impact.age >= impact.duration) {
+          impacts.splice(index, 1);
+          continue;
+        }
+
+        const progress = impact.age / impact.duration;
+        context.beginPath();
+        context.arc(impact.x, impact.y, 5 + progress * 24, 0, Math.PI * 2);
+        context.strokeStyle = accentBright;
+        context.globalAlpha = (1 - progress) * 0.65;
+        context.lineWidth = 1.2;
+        context.shadowColor = accent;
+        context.shadowBlur = 12;
+        context.stroke();
+        context.globalAlpha = 1;
+        context.shadowBlur = 0;
+      }
+
+      for (let index = particles.length - 1; index >= 0; index -= 1) {
+        const particle = particles[index];
+        particle.life -= delta;
+        if (particle.life <= 0) {
+          particles.splice(index, 1);
+          continue;
+        }
+
+        particle.x += particle.velocityX * delta;
+        particle.y += particle.velocityY * delta;
+        particle.velocityX *= 0.985;
+        particle.velocityY *= 0.985;
+        drawSparkle(
+          particle.x,
+          particle.y,
+          particle.size,
+          particle.life / particle.maxLife,
+          particle.color
+        );
+      }
+    };
+
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    window.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType === 'touch') {
+          lastPointer = null;
+          return;
+        }
+
+        if (lastPointer) {
+          const distance = Math.hypot(
+            event.clientX - lastPointer.x,
+            event.clientY - lastPointer.y
+          );
+          const steps = Math.min(4, Math.max(1, Math.floor(distance / 12)));
+          for (let step = 1; step <= steps; step += 1) {
+            const progress = step / steps;
+            addTrailSparkle(
+              lastPointer.x + (event.clientX - lastPointer.x) * progress,
+              lastPointer.y + (event.clientY - lastPointer.y) * progress
+            );
+          }
+        }
+
+        lastPointer = { x: event.clientX, y: event.clientY };
+      },
+      { passive: true }
+    );
+    window.addEventListener(
+      'pointerdown',
+      (event) => {
+        if (event.button === 0) addImpact(event.clientX, event.clientY);
+      },
+      { passive: true }
+    );
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        window.cancelAnimationFrame(frameId);
+        frameId = 0;
+        lastFrameTime = 0;
+      } else if (!frameId) {
+        frameId = window.requestAnimationFrame(animateSparkles);
+      }
+    });
+
+    resizeCanvas();
+    frameId = window.requestAnimationFrame(animateSparkles);
+  }
+}
